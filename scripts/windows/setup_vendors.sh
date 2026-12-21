@@ -39,8 +39,13 @@ else
         rm -rf boringssl
     fi
 
-    echo "Cloning BoringSSL..."
-    git clone --depth 1 https://boringssl.googlesource.com/boringssl
+    echo "Cloning BoringSSL (pinned commit)..."
+    BORINGSSL_COMMIT="1524d7be010cf0949d5d55d809a1a411de407c88"
+    mkdir -p boringssl
+    git -C boringssl init -q
+    git -C boringssl remote add origin https://github.com/google/boringssl.git
+    git -C boringssl fetch --depth 1 origin "$BORINGSSL_COMMIT"
+    git -C boringssl checkout -q FETCH_HEAD
 
     cd boringssl
     echo "Building BoringSSL..."

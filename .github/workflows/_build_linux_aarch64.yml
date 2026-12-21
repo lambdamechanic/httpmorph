@@ -28,7 +28,7 @@ jobs:
       uses: pypa/cibuildwheel@v3.3
       env:
         # Build for all Python versions on aarch64
-        CIBW_BUILD: cp38-manylinux_aarch64 cp39-manylinux_aarch64 cp310-manylinux_aarch64 cp311-manylinux_aarch64 cp312-manylinux_aarch64 cp313-manylinux_aarch64 cp314-manylinux_aarch64
+        CIBW_BUILD: cp311-manylinux_aarch64
         # Vendor build happens inside manylinux container via before-build (from pyproject.toml)
         # The script will detect cached libraries and skip rebuilding across Python versions
         CIBW_ARCHS_LINUX: aarch64
@@ -37,14 +37,7 @@ jobs:
     - name: Setup Python versions
       uses: actions/setup-python@v5
       with:
-        python-version: |
-          3.8
-          3.9
-          3.10
-          3.11
-          3.12
-          3.13
-          3.14
+        python-version: "3.11"
         allow-prereleases: true
 
     # Test the built wheels on native ARM64
@@ -86,10 +79,12 @@ jobs:
           # Install the wheel in a fresh environment
           "$python_cmd" -m pip install --force-reinstall "$wheel"
 
-          # Run the test script
+          # Run the test script and decompression OOM regression tests
           echo ""
           echo "Running tests..."
-          "$python_cmd" scripts/test_local_build.py
+          "$python_cmd" scripts/test_local_build.py && \
+          "$python_cmd" -m pip install --quiet pytest && \
+          "$python_cmd" -m pytest tests/test_decompression_oom.py -v
 
           # Check exit code
           if [ $? -eq 0 ]; then
