@@ -132,7 +132,7 @@ jobs:
             "$python_cmd" -m pip install --quiet pytest
           fi
           "$python_cmd" scripts/test_local_build.py && \
-          "$python_cmd" -m pytest tests/test_decompression_oom.py -v
+          "$python_cmd" -m pytest --noconftest tests/test_decompression_oom.py -v
 
           # Check exit code
           if [ $? -eq 0 ]; then
