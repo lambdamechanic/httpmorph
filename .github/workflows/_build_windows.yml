@@ -90,13 +90,15 @@ jobs:
         CIBW_BEFORE_BUILD: ""
         # Build for all Python versions on AMD64 only
         # Note: ARM64 support requires vendor libraries to be built for ARM64, which needs separate build infrastructure
-        CIBW_BUILD: cp311-win_amd64
+        CIBW_BUILD: cp311-win_amd64 cp312-win_amd64
 
     # Setup Python versions for testing
     - name: Setup Python versions
       uses: actions/setup-python@v5
       with:
-        python-version: "3.11"
+        python-version: |
+          3.11
+          3.12
         allow-prereleases: true
 
     # Test the built wheels

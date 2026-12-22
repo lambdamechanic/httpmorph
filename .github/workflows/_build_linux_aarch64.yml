@@ -28,7 +28,7 @@ jobs:
       uses: pypa/cibuildwheel@v3.3
       env:
         # Build for all Python versions on aarch64
-        CIBW_BUILD: cp311-manylinux_aarch64
+        CIBW_BUILD: cp311-manylinux_aarch64 cp312-manylinux_aarch64
         # Vendor build happens inside manylinux container via before-build (from pyproject.toml)
         # The script will detect cached libraries and skip rebuilding across Python versions
         CIBW_ARCHS_LINUX: aarch64
@@ -37,7 +37,9 @@ jobs:
     - name: Setup Python versions
       uses: actions/setup-python@v5
       with:
-        python-version: "3.11"
+        python-version: |
+          3.11
+          3.12
         allow-prereleases: true
 
     # Test the built wheels on native ARM64
